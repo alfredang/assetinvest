@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Asset Management Group — smarter asset management for sustainable growth. Strategy, risk, portfolio optimization and transparent reporting for businesses and investors.">
+<title>Asset Management Group — Smarter Asset Management for Sustainable Growth</title>
+<style>
+  :root{
+    --navy:#0a1f44;
+    --navy-2:#0f2a5c;
+    --navy-3:#13346e;
+    --gold:#c9a14a;
+    --gold-2:#e3bf6e;
+    --blue:#1e4fb8;
+    --teal:#16a3a3;
+    --bg:#f7f9fc;
+    --surface:#ffffff;
+    --text:#0f172a;
+    --muted:#5b6b85;
+    --border:rgba(15,42,92,.08);
+    --shadow-sm:0 1px 2px rgba(10,31,68,.06), 0 2px 8px rgba(10,31,68,.05);
+    --shadow-md:0 10px 30px rgba(10,31,68,.10), 0 2px 8px rgba(10,31,68,.06);
+    --shadow-lg:0 20px 50px rgba(10,31,68,.18);
+    --radius:18px;
+    --radius-sm:12px;
+    --container:1180px;
+    --nav-h:72px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:var(--nav-h)}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+  .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+  /* ===== Navigation ===== */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid transparent;
+    transition:box-shadow .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+  }
+  .nav.scrolled{box-shadow:0 4px 20px rgba(10,31,68,.08); border-bottom-color:var(--border)}
+  .nav-inner{
+    height:var(--nav-h);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;color:var(--navy)}
+  .brand-mark{
+    width:36px;height:36px;border-radius:10px;
+    background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);
+    display:grid;place-items:center;color:#fff;font-weight:800;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.15), 0 6px 16px rgba(30,79,184,.35);
+  }
+  .brand-mark::after{content:"A";font-size:16px}
+  .brand-text{font-size:17px}
+  .brand-text small{color:var(--muted);font-weight:500;display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;margin-top:-2px}
+
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a{
+    padding:10px 14px;border-radius:10px;
+    color:var(--text);font-weight:500;font-size:14.5px;
+    transition:color .2s,background .2s;
+  }
+  .nav-links a:hover{color:var(--navy);background:rgba(15,42,92,.05)}
+  .nav-links a.active{color:var(--navy);background:rgba(201,161,74,.12)}
+  .nav-cta{
+    margin-left:8px;padding:10px 18px;border-radius:999px;
+    background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);
+    color:var(--navy);font-weight:600;font-size:14px;
+    box-shadow:0 6px 16px rgba(201,161,74,.35);
+    transition:transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(201,161,74,.45)}
+
+  .hamburger{
+    display:none;width:42px;height:42px;border-radius:10px;
+    align-items:center;justify-content:center;
+    background:rgba(15,42,92,.06);
+  }
+  .hamburger span{display:block;width:18px;height:2px;background:var(--navy);position:relative;transition:transform .3s var(--ease), opacity .2s}
+  .hamburger span::before,.hamburger span::after{
+    content:"";position:absolute;left:0;width:18px;height:2px;background:var(--navy);
+    transition:transform .3s var(--ease), top .3s var(--ease);
+  }
+  .hamburger span::before{top:-6px}
+  .hamburger span::after{top:6px}
+  .nav.open .hamburger span{background:transparent}
+  .nav.open .hamburger span::before{top:0;transform:rotate(45deg)}
+  .nav.open .hamburger span::after{top:0;transform:rotate(-45deg)}
+
+  /* ===== Buttons ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;
+    transition:transform .2s var(--ease), box-shadow .2s var(--ease), background .2s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);
+    color:var(--navy);
+    box-shadow:0 10px 24px rgba(201,161,74,.4);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(201,161,74,.5)}
+  .btn-ghost{
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.25);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 500px at 80% -10%, rgba(30,79,184,.45), transparent 60%),
+      radial-gradient(800px 400px at 0% 20%, rgba(22,163,163,.25), transparent 60%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);
+    color:#fff;
+    padding:clamp(80px,12vw,140px) 0 clamp(90px,12vw,140px);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;border-radius:999px;
+    background:rgba(201,161,74,.14);
+    color:var(--gold-2);font-weight:600;font-size:12.5px;letter-spacing:.8px;text-transform:uppercase;
+    border:1px solid rgba(201,161,74,.3);
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .hero h1{
+    font-size:clamp(34px,5vw,58px);line-height:1.08;margin:18px 0 18px;
+    font-weight:800;letter-spacing:-.02em;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{
+    font-size:clamp(16px,1.5vw,18.5px);color:rgba(255,255,255,.78);
+    max-width:560px;margin:0 0 32px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .trust-strip{
+    margin-top:48px;display:flex;flex-wrap:wrap;gap:28px 40px;
+    padding-top:28px;border-top:1px solid rgba(255,255,255,.12);
+  }
+  .trust-strip .stat{display:flex;flex-direction:column}
+  .trust-strip .stat b{font-size:24px;color:#fff;font-weight:700;letter-spacing:-.01em}
+  .trust-strip .stat span{font-size:13px;color:rgba(255,255,255,.65);letter-spacing:.3px}
+
+  .hero-card{
+    position:relative;padding:28px;border-radius:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+  }
+  .hero-card h3{margin:0 0 4px;font-size:14px;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:.4px;text-transform:uppercase}
+  .hero-card .val{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:2px 0 4px}
+  .hero-card .delta{color:#7CE3B1;font-size:13px;font-weight:600}
+  .hero-card .chart{margin-top:18px;display:flex;align-items:end;gap:8px;height:96px}
+  .hero-card .bar{
+    flex:1;border-radius:6px 6px 2px 2px;
+    background:linear-gradient(180deg,var(--gold) 0%,rgba(201,161,74,.25) 100%);
+    opacity:.9;
+  }
+  .hero-card .mini-row{
+    margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    padding-top:16px;border-top:1px solid rgba(255,255,255,.1);
+  }
+  .hero-card .mini-row div{font-size:12px;color:rgba(255,255,255,.65)}
+  .hero-card .mini-row b{display:block;color:#fff;font-size:15px;margin-top:2px}
+
+  /* ===== Sections ===== */
+  section{padding:clamp(64px,10vw,120px) 0}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 56px}
+  .section-head .eyebrow{color:var(--blue);background:rgba(30,79,184,.08);border-color:rgba(30,79,184,.18)}
+  .section-head .eyebrow::before{background:var(--blue)}
+  .section-head h2{
+    font-size:clamp(28px,3.6vw,42px);margin:14px 0 12px;
+    font-weight:800;letter-spacing:-.015em;color:var(--navy);
+  }
+  .section-head p{color:var(--muted);font-size:17px;margin:0}
+
+  /* ===== Card grids ===== */
+  .grid{display:grid;gap:22px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-2));
+    transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:rgba(201,161,74,.3)}
+  .card:hover::before{transform:scaleX(1)}
+  .icon{
+    width:52px;height:52px;border-radius:14px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(30,79,184,.1),rgba(22,163,163,.1));
+    color:var(--blue);margin-bottom:18px;
+  }
+  .icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{margin:0 0 8px;font-size:18.5px;font-weight:700;color:var(--navy)}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+
+  /* ===== Services (alt background) ===== */
+  #services{background:linear-gradient(180deg,#fff 0%, var(--bg) 100%)}
+  #services .card{background:#fff}
+  #services .icon{background:linear-gradient(135deg,rgba(201,161,74,.14),rgba(227,191,110,.18));color:#a07b30}
+
+  /* ===== Testimonials ===== */
+  #testimonials{
+    background:
+      radial-gradient(800px 400px at 100% 0%, rgba(22,163,163,.12), transparent 60%),
+      linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;
+  }
+  #testimonials .section-head h2{color:#fff}
+  #testimonials .section-head p{color:rgba(255,255,255,.72)}
+  #testimonials .section-head .eyebrow{background:rgba(201,161,74,.14);color:var(--gold-2);border-color:rgba(201,161,74,.3)}
+  #testimonials .section-head .eyebrow::before{background:var(--gold)}
+  .t-card{
+    padding:30px;border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(10px);
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+  }
+  .t-card:hover{transform:translateY(-4px);border-color:rgba(201,161,74,.35);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .stars{display:flex;gap:3px;margin-bottom:14px;color:var(--gold)}
+  .stars svg{width:18px;height:18px;fill:currentColor}
+  .t-card blockquote{margin:0 0 22px;font-size:16px;line-height:1.65;color:rgba(255,255,255,.88)}
+  .t-meta{display:flex;align-items:center;gap:14px}
+  .avatar{
+    width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);
+    color:var(--navy);font-weight:700;
+  }
+  .t-meta b{display:block;color:#fff;font-weight:600;font-size:14.5px}
+  .t-meta span{color:rgba(255,255,255,.6);font-size:13px}
+
+  /* ===== Enquiry ===== */
+  #enquiry{background:var(--bg)}
+  .enquiry-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+  .enquiry-info h2{font-size:clamp(28px,3.4vw,40px);color:var(--navy);margin:14px 0 14px;letter-spacing:-.015em;font-weight:800}
+  .enquiry-info p{color:var(--muted);font-size:17px;margin:0 0 28px}
+  .info-list{display:grid;gap:16px;margin-top:8px}
+  .info-item{display:flex;gap:14px;align-items:flex-start}
+  .info-item .icon{width:44px;height:44px;margin:0;flex-shrink:0;border-radius:12px}
+  .info-item b{display:block;color:var(--navy);font-weight:600;font-size:15px}
+  .info-item span{color:var(--muted);font-size:14.5px}
+
+  .form{
+    background:#fff;border:1px solid var(--border);border-radius:24px;padding:34px;
+    box-shadow:var(--shadow-md);
+  }
+  .form h3{margin:0 0 6px;font-size:22px;color:var(--navy);font-weight:700}
+  .form .sub{margin:0 0 24px;color:var(--muted);font-size:14.5px}
+  .field{margin-bottom:16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px;letter-spacing:.2px}
+  .input, .select, .textarea{
+    width:100%;padding:13px 14px;border-radius:12px;
+    background:#f8fafc;border:1.5px solid #e5eaf3;
+    font:inherit;color:var(--text);
+    transition:border-color .2s, background .2s, box-shadow .2s;
+  }
+  .textarea{min-height:118px;resize:vertical}
+  .input:focus, .select:focus, .textarea:focus{
+    outline:none;border-color:var(--blue);background:#fff;
+    box-shadow:0 0 0 4px rgba(30,79,184,.12);
+  }
+  .field.invalid .input, .field.invalid .select, .field.invalid .textarea{
+    border-color:#d63b3b;background:#fff5f5;
+  }
+  .err{color:#d63b3b;font-size:12.5px;margin-top:6px;display:none;font-weight:500}
+  .field.invalid .err{display:block}
+  .honey{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  .form-status{
+    display:none;padding:12px 14px;border-radius:12px;font-size:14px;margin-bottom:14px;font-weight:500;
+  }
+  .form-status.show{display:block}
+  .form-status.error{background:#fff1f1;color:#b32424;border:1px solid #f5c2c2}
+  .form-status.success{background:#eaf7ef;color:#1f7a3a;border:1px solid #b9e2c7}
+  .form .btn{width:100%;margin-top:6px;padding:16px}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy);color:rgba(255,255,255,.75);padding:60px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .foot-grid h4{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:1px;margin:0 0 16px;font-weight:600}
+  .foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14.5px}
+  .foot-grid a{color:rgba(255,255,255,.7);transition:color .2s}
+  .foot-grid a:hover{color:var(--gold-2)}
+  .foot-brand p{color:rgba(255,255,255,.65);font-size:14.5px;max-width:340px;margin:14px 0 20px}
+  .socials{display:flex;gap:10px}
+  .socials a{
+    width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+    transition:transform .2s, background .2s, border-color .2s;
+  }
+  .socials a:hover{background:rgba(201,161,74,.15);border-color:rgba(201,161,74,.4);transform:translateY(-2px)}
+  .socials svg{width:16px;height:16px;fill:#fff}
+  .copyright{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.55)}
+
+  /* ===== Back to top ===== */
+  .to-top{
+    position:fixed;right:22px;bottom:22px;z-index:40;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--navy);color:#fff;
+    display:grid;place-items:center;
+    box-shadow:0 10px 25px rgba(10,31,68,.35);
+    opacity:0;pointer-events:none;transform:translateY(10px);
+    transition:opacity .25s var(--ease), transform .25s var(--ease), background .2s;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .to-top:hover{background:var(--blue)}
+  .to-top svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ===== Reveal animations ===== */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease), transform .6s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    *{animation:none!important}
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width:1024px){
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .hero-inner{grid-template-columns:1fr;gap:50px}
+    .enquiry-wrap{grid-template-columns:1fr;gap:36px}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  }
+  @media (max-width:720px){
+    :root{--nav-h:64px}
+    .nav-links{
+      position:absolute;top:var(--nav-h);left:0;right:0;
+      flex-direction:column;align-items:stretch;
+      background:#fff;padding:18px;gap:4px;
+      border-bottom:1px solid var(--border);
+      box-shadow:0 12px 24px rgba(10,31,68,.08);
+      display:none;
+    }
+    .nav.open .nav-links{display:flex}
+    .nav-links a{padding:14px 12px;font-size:15.5px;border-radius:10px}
+    .nav-cta{margin:6px 0 0;text-align:center}
+    .hamburger{display:flex}
+    .grid-3, .grid-2{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:30px}
+    .hero-ctas .btn{flex:1;justify-content:center}
+    .trust-strip{gap:18px 28px}
+    .trust-strip .stat b{font-size:20px}
+    .form{padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="brand" aria-label="Asset Management Group home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Asset Management<small>Group</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#why">Why Us</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#enquiry">Enquiry</a>
+      <a href="#enquiry" class="nav-cta">Free Consultation</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== Hero ===== -->
+<section id="home" class="hero">
+  <div class="container hero-inner">
+    <div class="reveal">
+      <span class="eyebrow">Trusted Asset Advisory · Est. 2005</span>
+      <h1>Smarter Asset Management for <span class="accent">Sustainable Growth</span></h1>
+      <p class="lead">Helping businesses and investors manage, protect, and optimize their assets with confidence — backed by decades of institutional expertise and transparent reporting.</p>
+      <div class="hero-ctas">
+        <a href="#enquiry" class="btn btn-primary">
+          Get Free Consultation
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#services" class="btn btn-ghost">Explore Services</a>
+      </div>
+      <div class="trust-strip">
+        <div class="stat"><b>$2.4B</b><span>Assets Under Management</span></div>
+        <div class="stat"><b>500+</b><span>Clients Worldwide</span></div>
+        <div class="stat"><b>20 yrs</b><span>Industry Experience</span></div>
+        <div class="stat"><b>98%</b><span>Client Retention</span></div>
+      </div>
+    </div>
+
+    <div class="hero-card reveal" aria-hidden="true">
+      <h3>Portfolio Performance</h3>
+      <div class="val">+14.8%</div>
+      <div class="delta">▲ 2.4% vs benchmark · YTD 2026</div>
+      <div class="chart">
+        <div class="bar" style="height:35%"></div>
+        <div class="bar" style="height:55%"></div>
+        <div class="bar" style="height:42%"></div>
+        <div class="bar" style="height:68%"></div>
+        <div class="bar" style="height:60%"></div>
+        <div class="bar" style="height:82%"></div>
+        <div class="bar" style="height:74%"></div>
+        <div class="bar" style="height:95%"></div>
+      </div>
+      <div class="mini-row">
+        <div>Equities<b>52%</b></div>
+        <div>Fixed Income<b>28%</b></div>
+        <div>Alternatives<b>20%</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why Us ===== -->
+<section id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why choose us</span>
+      <h2>Built on Strategy, Driven by Results</h2>
+      <p>We pair institutional discipline with personalised advisory — so every decision aligns with your long-term financial objectives.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <h3>Strategic Asset Planning</h3>
+        <p>Tailored roadmaps that align your capital with measurable, long-term financial goals.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/></svg></div>
+        <h3>Risk Management</h3>
+        <p>Disciplined frameworks to identify, hedge, and mitigate exposure across asset classes.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></div>
+        <h3>Portfolio Optimization</h3>
+        <p>Data-driven rebalancing for resilient, diversified returns through every market cycle.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 10h8M8 14h5"/></svg></div>
+        <h3>Transparent Reporting</h3>
+        <p>Clear, real-time dashboards and quarterly reviews — no jargon, no hidden fees.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-9"/><path d="M14 6h7v7"/></svg></div>
+        <h3>Long-Term Growth</h3>
+        <p>Compounding strategies designed to grow and protect wealth across generations.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 22a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="3"/><path d="M22 21a5 5 0 0 0-7-4.6"/></svg></div>
+        <h3>Professional Advisory</h3>
+        <p>Direct access to credentialled advisors and a dedicated relationship manager.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our services</span>
+      <h2>Comprehensive Asset Management Solutions</h2>
+      <p>End-to-end services that cover every stage of the asset lifecycle — from planning to compliance.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M10 21v-6h4v6"/></svg></div>
+        <h3>Asset Portfolio Management</h3>
+        <p>Active oversight and rebalancing of diversified portfolios tailored to your mandate.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/></svg></div>
+        <h3>Investment Strategy</h3>
+        <p>Macro-aware strategies aligning conviction, time horizon, and risk appetite.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2 2 22h20L12 2z"/><path d="M12 10v5M12 18v.5"/></svg></div>
+        <h3>Risk Assessment</h3>
+        <p>Quantitative stress testing and scenario modelling to safeguard downside exposure.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+        <h3>Financial Performance Tracking</h3>
+        <p>Continuous KPI monitoring against benchmarks with monthly performance attribution.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div>
+        <h3>Business Asset Advisory</h3>
+        <p>Strategic counsel for corporate treasury, M&amp;A, and capital allocation decisions.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 7-7"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>Reporting &amp; Compliance Support</h3>
+        <p>Audit-ready documentation aligned with regulatory and ESG reporting standards.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Testimonials ===== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Client voices</span>
+      <h2>Trusted by Leaders Worldwide</h2>
+      <p>From founders to family offices — see why our clients return year after year.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="t-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+        </div>
+        <blockquote>"Their asset management expertise helped us gain better financial visibility and operational control. The reporting transparency is unmatched."</blockquote>
+        <div class="t-meta">
+          <div class="avatar">SM</div>
+          <div><b>Sarah Mitchell</b><span>CFO, Vantage Industries</span></div>
+        </div>
+      </article>
+      <article class="t-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+        </div>
+        <blockquote>"A genuinely consultative team. They restructured our portfolio with discipline and produced consistent risk-adjusted returns through volatile cycles."</blockquote>
+        <div class="t-meta">
+          <div class="avatar">DK</div>
+          <div><b>Daniel Khoo</b><span>Managing Partner, Meridian Capital</span></div>
+        </div>
+      </article>
+      <article class="t-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+        </div>
+        <blockquote>"Compliance reporting that actually makes sense. Their team turned a complex multi-entity audit into a smooth, well-documented process."</blockquote>
+        <div class="t-meta">
+          <div class="avatar">PR</div>
+          <div><b>Priya Raman</b><span>Director of Finance, Helios Group</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Enquiry ===== -->
+<section id="enquiry">
+  <div class="container enquiry-wrap">
+    <div class="enquiry-info reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Speak With an Advisor Today</h2>
+      <p>Tell us about your goals — our team will respond within one business day with a tailored consultation.</p>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></div>
+          <div><b>Email</b><span>advisors@assetmgmt-group.com</span></div>
+        </div>
+        <div class="info-item">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><b>Phone</b><span>+1 (555) 014-2200</span></div>
+        </div>
+        <div class="info-item">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><b>Office</b><span>120 Financial District, Suite 2200</span></div>
+        </div>
+      </div>
+    </div>
+
+    <form class="form reveal" id="enquiryForm"
+          action="https://formsubmit.co/angch@tertiaryinfotech.com"
+          method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New Asset Management Enquiry">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="thankyou.html">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <h3>Request a Consultation</h3>
+      <p class="sub">All fields marked required. Your information stays confidential.</p>
+
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+      <div class="row">
+        <div class="field">
+          <label for="fullname">Full Name *</label>
+          <input class="input" id="fullname" name="name" type="text" required autocomplete="name">
+          <div class="err">Please enter your full name.</div>
+        </div>
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input class="input" id="email" name="email" type="email" required autocomplete="email">
+          <div class="err">Please enter a valid email address.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="phone">Phone Number *</label>
+          <input class="input" id="phone" name="phone" type="tel" required autocomplete="tel">
+          <div class="err">Please enter a valid phone number.</div>
+        </div>
+        <div class="field">
+          <label for="company">Company Name</label>
+          <input class="input" id="company" name="company" type="text" autocomplete="organization">
+          <div class="err">Please enter your company name.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="service">Service Required *</label>
+        <select class="select" id="service" name="service" required>
+          <option value="">Select a service…</option>
+          <option>Asset Portfolio Management</option>
+          <option>Investment Strategy</option>
+          <option>Risk Assessment</option>
+          <option>Financial Performance Tracking</option>
+          <option>Business Asset Advisory</option>
+          <option>Reporting &amp; Compliance Support</option>
+          <option>General Enquiry</option>
+        </select>
+        <div class="err">Please select a service.</div>
+      </div>
+
+      <div class="field">
+        <label for="message">Message *</label>
+        <textarea class="textarea" id="message" name="message" required placeholder="Briefly describe your goals or questions…"></textarea>
+        <div class="err">Please share a short message.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        Send Enquiry
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="color:#fff">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text" style="color:#fff">Asset Management<small style="color:rgba(255,255,255,.5)">Group</small></span>
+        </div>
+        <p>Independent, fiduciary-aligned asset advisory for businesses, investors, and family offices since 2005.</p>
+        <div class="socials" aria-label="Social links">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-.95 1.85-1.95 3.8-1.95 4.05 0 4.8 2.65 4.8 6.1V21h-4v-5.4c0-1.3 0-2.95-1.8-2.95-1.8 0-2.1 1.4-2.1 2.85V21H9z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M18.244 2H21l-6.52 7.45L22 22h-6.84l-4.78-6.27L4.8 22H2l7-8L2 2h7l4.32 5.72zM17 20h1.86L7.1 4H5.12z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-8h3l.5-4H13V7.5c0-1.1.3-1.9 2-1.9h2V2.1A30 30 0 0 0 14.2 2C11.6 2 10 3.6 10 6.7V10H7v4h3v8z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#enquiry">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Portfolio Management</a></li>
+          <li><a href="#services">Investment Strategy</a></li>
+          <li><a href="#services">Risk Assessment</a></li>
+          <li><a href="#services">Compliance Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>advisors@assetmgmt-group.com</li>
+          <li>+1 (555) 014-2200</li>
+          <li>120 Financial District<br>Suite 2200</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>&copy; 2026 Asset Management Group. All rights reserved.</span>
+      <span>Powered by <a href="https://www.tertiarycourses.com.sg/" target="_blank" rel="noopener" style="color:var(--gold-2);text-decoration:none">Tertiary Infotech Academy Pte Ltd</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Back to top ===== -->
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  const nav = document.getElementById('nav');
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  const toTop = document.getElementById('toTop');
+
+  // ----- Mobile menu toggle -----
+  hamburger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // ----- Navbar shadow + back to top -----
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+    toTop.classList.toggle('show', window.scrollY > 400);
+  };
+  document.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  // ----- Active nav highlight via IntersectionObserver -----
+  const sections = document.querySelectorAll('main section[id]');
+  const linkMap = {};
+  navLinks.querySelectorAll('a[href^="#"]').forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    (linkMap[id] = linkMap[id] || []).push(a);
+  });
+  const setActive = id => {
+    navLinks.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+    (linkMap[id] || []).forEach(a => a.classList.add('active'));
+  };
+  const navObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin:'-45% 0px -50% 0px', threshold:0 });
+  sections.forEach(s => navObs.observe(s));
+
+  // ----- Reveal animations -----
+  const revealEls = document.querySelectorAll('.reveal');
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+    });
+  }, { threshold:0.12 });
+  revealEls.forEach(el => revObs.observe(el));
+
+  // ----- Form validation -----
+  const form = document.getElementById('enquiryForm');
+  const status = document.getElementById('formStatus');
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const phoneRx = /^[+\d][\d\s\-().]{6,}$/;
+
+  const setInvalid = (field, invalid) => field.classList.toggle('invalid', invalid);
+
+  const validate = () => {
+    let ok = true;
+    form.querySelectorAll('.field').forEach(f => f.classList.remove('invalid'));
+
+    const get = n => form.querySelector(`[name="${n}"]`);
+    const fields = [
+      { el: get('name'),    test: v => v.trim().length >= 2 },
+      { el: get('email'),   test: v => emailRx.test(v.trim()) },
+      { el: get('phone'),   test: v => phoneRx.test(v.trim()) },
+      { el: get('service'), test: v => v.trim().length > 0 },
+      { el: get('message'), test: v => v.trim().length >= 5 },
+    ];
+    fields.forEach(({el,test}) => {
+      if (!test(el.value)){ setInvalid(el.closest('.field'), true); ok = false; }
+    });
+    return ok;
+  };
+
+  form.addEventListener('submit', e => {
+    // Honeypot
+    if (form.querySelector('[name="_honey"]').value){ e.preventDefault(); return; }
+
+    if (!validate()){
+      e.preventDefault();
+      status.textContent = 'Please correct the highlighted fields and try again.';
+      status.className = 'form-status show error';
+      const firstBad = form.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    status.textContent = 'Sending your enquiry…';
+    status.className = 'form-status show success';
+  });
+
+  // Live-clear errors as user types
+  form.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', () => {
+      const f = el.closest('.field');
+      if (f && f.classList.contains('invalid')) f.classList.remove('invalid');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

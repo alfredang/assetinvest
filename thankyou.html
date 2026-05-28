@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank You — Asset Management Group</title>
+<style>
+  :root{--navy:#0a1f44;--gold:#c9a14a;--gold-2:#e3bf6e;--blue:#1e4fb8;--muted:#5b6b85}
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    color:#fff;
+    background:
+      radial-gradient(900px 500px at 80% -10%, rgba(30,79,184,.5), transparent 60%),
+      radial-gradient(700px 400px at 0% 20%, rgba(22,163,163,.3), transparent 60%),
+      linear-gradient(160deg,#0a1f44 0%,#0f2a5c 60%,#13346e 100%);
+  }
+  .card{
+    max-width:560px;width:100%;text-align:center;
+    padding:48px 36px;border-radius:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+  }
+  .tick{
+    width:72px;height:72px;border-radius:50%;
+    display:grid;place-items:center;margin:0 auto 22px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-2));
+    box-shadow:0 12px 30px rgba(201,161,74,.4);
+  }
+  .tick svg{width:34px;height:34px;stroke:#0a1f44;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  h1{font-size:30px;margin:0 0 12px;letter-spacing:-.015em;font-weight:800}
+  p{color:rgba(255,255,255,.78);font-size:16px;line-height:1.65;margin:0 0 28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;
+    color:var(--navy);
+    background:linear-gradient(135deg,var(--gold),var(--gold-2));
+    box-shadow:0 10px 24px rgba(201,161,74,.4);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(201,161,74,.5)}
+  small{display:block;color:rgba(255,255,255,.55);margin-top:28px;font-size:13px}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="tick" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>
+    </div>
+    <h1>Thank you — we'll be in touch.</h1>
+    <p>Your enquiry has been received. One of our advisors will reach out within one business day to schedule your complimentary consultation.</p>
+    <a href="index.html" class="btn">
+      Back to Home
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+    <small>&copy; 2026 Asset Management Group</small>
+  </main>
+</body>
+</html>
